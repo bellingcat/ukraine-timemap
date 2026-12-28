@@ -48,7 +48,10 @@ class Timeline extends Component {
   }
 
   UNSAFE_componentWillReceiveProps(nextProps) {
-    if (hash(nextProps) !== hash(this.props)) {
+    if (
+      nextProps.app.timeline.range !== this.props.app.timeline.range ||
+      nextProps.domain.events.length !== this.props.domain.events.length
+    ) {
       this.setState({
         timerange: nextProps.app.timeline.range,
         scaleX: this.makeScaleX(),

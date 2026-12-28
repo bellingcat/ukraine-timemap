@@ -67,7 +67,7 @@ class Map extends Component {
   }
 
   UNSAFE_componentWillReceiveProps(nextProps) {
-    if (!isIdentical(nextProps.domain.locations, this.props.domain.locations)) {
+    if (nextProps.domain.locations !== this.props.domain.locations) {
       this.loadClusterData(nextProps.domain.locations);
     }
 
