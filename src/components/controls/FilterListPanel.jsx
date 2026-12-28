@@ -3,6 +3,7 @@ import { marked } from "marked";
 import {
   aggregateFilterPaths,
   getFilterIdxFromColorSet,
+  getFilterLabel,
   getPathLeaf,
 } from "../../common/utilities";
 
@@ -51,7 +52,7 @@ function FilterListPanel({
         style={{ ...styles }}
       >
         <Checkbox
-          label={pathLeaf}
+          label={getFilterLabel(filters, key)}
           isActive={activeFilters.includes(key)}
           onClickCheckbox={(e) => {
             e.preventDefault();
