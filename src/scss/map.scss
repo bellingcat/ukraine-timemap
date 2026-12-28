@@ -27,6 +27,8 @@
 
   .leaflet-container {
     height: 100%;
+    // keep Leaflet's own layers (z-index 400 and up) below the buttons on the map
+    isolation: isolate;
   }
 
   &.hidden {
