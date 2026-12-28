@@ -19,6 +19,12 @@ export function getPathLeaf(path) {
   return splitPath[splitPath.length - 1];
 }
 
+/** The name of a filter, which can have a slash in it ("Roads/Highways") */
+export function getFilterLabel(filters, key) {
+  const filter = filters.find((f) => createFilterPathString(f) === key);
+  return filter ? filter.filter_paths.slice(-1)[0] : getPathLeaf(key);
+}
+
 export function calcDatetime(date, time) {
   if (!time) time = "00:00";
   const dt = dayjs(`${date} ${time}`, `${DATE_FMT} ${TIME_FMT}`);
