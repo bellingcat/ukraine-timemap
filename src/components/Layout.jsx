@@ -116,7 +116,15 @@ class Dashboard extends Component {
       Object.values(std).forEach((ev) => matchedEvents.push(ev));
     }
 
-    this.props.actions.updateSelected(matchedEvents);
+    // Events from the same day can be hidden by the active filters
+    const visibleIds = new Set(this.props.visibleEvents.map((ev) => ev.id));
+    this.props.actions.updateSelected(
+      axis === TIMELINE_AXIS
+        ? matchedEvents.filter(
+            (ev) => ev.id === selected.id || visibleIds.has(ev.id)
+          )
+        : matchedEvents
+    );
   }
 
   getCategoryColor(category) {
@@ -413,6 +421,7 @@ export default connect(
     narrativeIdx: selectors.selectNarrativeIdx(state),
     narratives: selectors.selectNarratives(state),
     selected: selectors.selectSelected(state),
+    visibleEvents: selectors.selectEvents(state),
   }),
   mapDispatchToProps
 )(Dashboard);
